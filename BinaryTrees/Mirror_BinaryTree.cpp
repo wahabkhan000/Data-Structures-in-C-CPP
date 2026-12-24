@@ -37,6 +37,6 @@ int main(){
     Node* root2{};
     root2 = TreeBuild();
 
-    if(Mirror(root1,root2)) std::cout<<"Both Binary-Trees are Identical\n";
-    else std::cout<<"Both Binary-Tress are not Identical\n";
+    if(Mirror(root1,root2)) std::cout<<"Both Binary-Trees are Mirror\n";
+    else std::cout<<"Both Binary-Tress are not Mirror\n";
 }
