@@ -21,7 +21,8 @@ Node* TreeBuild(){
     return temp;
 }
 void spiral(Node* root){
-    int level = 0;
+    if(!root) return;
+    bool level = false;
     std::deque<Node*>deque;
     deque.push_back(root);
     std::deque<int>store;
@@ -34,19 +35,20 @@ void spiral(Node* root){
             if(temp->left) deque.push_back(temp->left);
             if(temp->right) deque.push_back(temp->right);
         }
-        if(level%2 == 0){
+        if(!level){
             while(!store.empty()){
                 std::cout<<store.back()<<" ";
                 store.pop_back();
             }
+            level = true;
         }
         else{
             while(!store.empty()){
                 std::cout<<store.front()<<" ";
                 store.pop_front();
             }
+            level = false;
         }
-        ++level;
     }
 }
 int main(){
